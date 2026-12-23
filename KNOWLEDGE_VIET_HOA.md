@@ -31,7 +31,7 @@ Tài liệu này tổng hợp toàn bộ phát hiện kỹ thuật, các bẫy (
 |---|---:|---:|---|
 | `war3mapSkin.txt` | 1.073 | 16 | 0 chữ Trung + thêm 6 khóa font trong `[CustomSkin]` |
 | `war3mapMisc.txt` | 1.046 | 5 | 0 chữ Trung |
-| `Units\CampaignUnitStrings.txt` | 843.133 | 7.041 | 0 chữ Trung (đã Việt hóa `n00R:Name=Tác giả bản đồ: Đông Đông`) |
+| `Units\CampaignUnitStrings.txt` | 843.133 | 7.041 | 0 chữ Trung (đã Việt hóa `n00R:Name=Tác Giả Bản Đồ: Đông Đông`) |
 | `Units\ItemStrings.txt` | 641.676 | 4.584 | 0 chữ Trung |
 | `Units\CampaignAbilityStrings.txt` | 1.693.017 | 12.867 | Giữ nguyên 9 dòng `Order` / `Orderon` / `Orderoff` |
 | `Units\CommonAbilityStrings.txt` | 72.134 | 521 | 0 chữ Trung |
@@ -308,6 +308,6 @@ Các file này ẩn khỏi `(listfile)` và được giữ **nguyên byte 100%**
   - Tài nguyên/tiện ích: `-jb` (thêm vàng), `-mc` (thêm gỗ), `-kqt`/`-quantu` (mở sương mù/bản đồ sáng), `-qlwp` (dọn item trên bản đồ), `++`/`--` (chỉnh camera).
   - Buff/chế độ giải trí: `-sdsx`/`-sdsxgb` (bật/tắt giết quái tăng chỉ số ngẫu nhiên + chữ nổi), `-ylms` (chế độ giải trí reset CD kỹ năng tướng chính mỗi `11` giây).
 - **`sky9966sh.lua`** (obfuscated Caesar-hex): hai lệnh phụ:
-  - **`9966`** (dùng 1 lần): cộng **`+9999`** vào `udg_Sl_zs_005` (Thủ Nhà), `udg_Fb_jf` (Phó Bản), `udg_Tanbao_cishu` (Tầm Bảo), `udg_HZT_JF` (Huyễn Tháp), `udg_Mijuan_JF` (Bí Quyển) cho các người chơi có tướng `udg_Y_Xiong[1..10]`.
+  - **`9966`** (dùng 1 lần): cộng **`+9999`** vào `udg_Sl_zs_005` (Thủ Nhà), `udg_Fb_jf` (Phó Bản), `udg_Tanbao_cishu` (Tầm Bảo), `udg_HZT_JF` (Tháp Ảo), `udg_Mijuan_JF` (Bí Quyển) cho các người chơi có tướng `udg_Y_Xiong[1..10]`.
   - **`-sh`**: bật chế độ giảm sát thương lên căn cứ `hcas` (`1751343475` = `'hcas'`) xuống chỉ còn `2.0` (từ Hero) hoặc `1.0` (từ đơn vị khác) qua `EXSetEventDamage`.
 - **Vì sao có thể thấy không chạy:** cả 5 file đều giống hệt byte giữa bản gốc và bản Việt hóa nên không phải do bước dịch làm hỏng. Chúng chỉ chạy khi launcher/engine thực thi được `exec-lua:plugin_main` (KKWE/X_JAPI, có hỗ trợ `jass.japi`/`jass.hook`/`EXSetEventDamage`) và riêng `sky9966pmwds` nhắm tới chế độ chơi đơn/host.
