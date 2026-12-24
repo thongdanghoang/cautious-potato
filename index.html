@@ -156,23 +156,9 @@
     border: 1px solid rgba(245,158,11,0.35);
   }
   .stage-desc { margin: 0 0 14px; font-size: 13.5px; color: var(--text-dim); }
-  .flow-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 12px;
-  }
-  .flow-box {
-    background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 12px 14px;
-  }
-  .flow-box h3 {
-    margin: 0 0 8px; font-size: 14px; color: var(--gold);
-    display: flex; align-items: center; gap: 6px;
-  }
-  .flow-note { margin: 8px 0 0; font-size: 12px; color: var(--text-dim); }
-  .flow-note.warn { color: #fca5a5; }
   .chip-row {
     display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
   }
-  .arrow { color: var(--accent); font-weight: 800; font-size: 14px; padding: 0 1px; }
   .item-chip {
     display: inline-flex; align-items: center; gap: 7px;
     padding: 5px 9px 5px 5px; border-radius: 8px;
@@ -407,6 +393,137 @@
   }
   .feature-body { margin: 0; font-size: 13px; color: #cfd8e6; }
   .is-hidden { display: none !important; }
+
+  /* Cây ghép đồ (Reverse Recipe): món lớn ở trên, nguyên liệu ở dưới */
+  #roadmap-container { --rt-line: #5b6b88; }
+  .craft-legend {
+    display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center;
+    background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 11px 16px; margin-bottom: 14px; font-size: 12.5px; color: var(--text-dim);
+  }
+  .craft-legend b { color: var(--text); font-weight: 600; }
+  .stage { scroll-margin-top: 165px; }
+  .stage-sub { margin: 18px 0 10px; font-size: 14px; color: #fff; }
+  .branch-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 14px; align-items: center; }
+  .branch-row > span { font-size: 12px; color: var(--text-dim); font-weight: 600; margin-right: 2px; }
+  .craft-grid { display: flex; flex-wrap: wrap; gap: 14px; }
+  .craft-card {
+    --rt-line: #5b6b88;
+    flex: 1 1 330px; min-width: 0; display: flex; flex-direction: column;
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
+  }
+  .craft-card.wide { flex-basis: 100%; }
+  .craft-label {
+    padding: 8px 14px; font-size: 12px; font-weight: 700; color: var(--gold);
+    background: rgba(251, 191, 36, 0.06); border-bottom: 1px solid var(--border);
+  }
+  .rt-scroll { overflow-x: auto; padding: 16px 10px 14px; }
+  .rt, .rt-kids { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; }
+  .rt-scroll.is-wide::before {
+    content: '↔ Vuốt ngang để xem hết cây'; position: sticky; left: 0; display: block;
+    margin-bottom: 10px; text-align: center; font-size: 11px; color: var(--text-dim);
+  }
+  .rt { width: max-content; min-width: 100%; }
+  .rt-node { position: relative; display: flex; flex-direction: column; align-items: center; }
+  .rt-kids { position: relative; padding-top: 14px; }
+  .rt-kids::before {
+    content: ''; position: absolute; top: 0; left: 50%; height: 14px;
+    border-left: 2px solid var(--rt-line); transform: translateX(-1px);
+  }
+  .rt-kids > .rt-node { padding: 14px 4px 0; }
+  .rt-kids > .rt-node::before, .rt-kids > .rt-node::after {
+    content: ''; position: absolute; top: 0; width: 50%; height: 14px; border-top: 2px solid var(--rt-line);
+  }
+  .rt-kids > .rt-node::before { right: 50%; }
+  .rt-kids > .rt-node::after { left: 50%; border-left: 2px solid var(--rt-line); margin-left: -1px; }
+  .rt-kids > .rt-node:first-child::before, .rt-kids > .rt-node:last-child::after { border-top-color: transparent; }
+  .rt-tile {
+    width: 112px; display: flex; flex-direction: column; align-items: center; gap: 5px;
+    padding: 8px 6px; border-radius: 9px; border: 1px solid var(--border); background: #121722;
+    color: var(--text); font: inherit; font-size: 12px; line-height: 1.3; text-align: center; cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .rt-tile:hover, .rt-tile:focus-visible { border-color: var(--accent); background: var(--bg-hover); }
+  .rt-tile.rt-root {
+    width: 210px; padding: 12px 10px; font-size: 14px; font-weight: 700; color: #fff;
+    border: 2px solid var(--accent); background: linear-gradient(180deg, rgba(245, 158, 11, 0.16), #121722 75%);
+  }
+  .rt-tile.rt-mid { border-color: #6b7a97; background: #182033; }
+  .rt-ico { position: relative; display: inline-flex; }
+  .rt-ico .icon-xl { width: 60px; height: 60px; }
+  .rt-qty {
+    position: absolute; right: -9px; bottom: -6px; padding: 0 5px; border-radius: 6px;
+    background: var(--accent); color: #17120a; font-size: 12px; font-weight: 800; line-height: 17px;
+  }
+  .rt-name { overflow-wrap: anywhere; }
+  .rt-note { font-size: 11px; font-weight: 600; color: var(--green); }
+  .rt-price { font-size: 11px; font-weight: 600; color: var(--gold); }
+  .rt-more { font-size: 11px; font-weight: 600; color: var(--blue); }
+  .rt-alt { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 6px; font-size: 11px; color: var(--text-dim); max-width: 230px; }
+  .rt-kids .rt-alt { max-width: 112px; }
+  .rt-alt .item-chip { font-size: 11.5px; padding: 3px 7px 3px 3px; }
+  .rt-alt .item-chip .chip-name { white-space: normal; line-height: 1.25; }
+  .rt-alt .icon-sm { width: 20px; height: 20px; }
+  .rt-up { color: var(--accent); font-size: 13px; line-height: 13px; margin: 3px 0 2px; }
+  .rt-fee {
+    display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 0 8px; max-width: 230px;
+    padding: 2px 9px; border-radius: 9px; border: 1px dashed var(--accent);
+    background: #171b25; color: var(--gold); font-size: 11.5px; font-weight: 700; text-align: center;
+  }
+  .rt-kids .rt-fee { max-width: 150px; font-size: 11px; }
+  .craft-info { margin: 0; border-top: 1px solid var(--border); font-size: 12.5px; }
+  .craft-info > div { padding: 8px 14px; border-top: 1px solid rgba(255, 255, 255, 0.05); }
+  .craft-info > div:first-child { border-top: none; }
+  .craft-info dt { font-weight: 700; color: var(--text); margin-bottom: 2px; }
+  .craft-info dd { margin: 0; color: #cfd8e6; }
+  .craft-info ul { margin: 0; padding-left: 17px; }
+  .craft-info li { margin: 2px 0; }
+  .craft-info .ci-cond { background: rgba(245, 158, 11, 0.09); }
+  .craft-info .ci-cond dt { color: var(--accent); }
+  .craft-info .ci-unknown { color: var(--text-dim); font-style: italic; }
+  .craft-legacy { border: 1px dashed #465570; border-radius: 12px; padding: 12px 16px; margin-bottom: 18px; }
+  .craft-legacy > summary { cursor: pointer; font-weight: 700; color: var(--text-dim); }
+  .craft-legacy[open] > summary { margin-bottom: 10px; }
+  #heroes-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 390px), 1fr)); }
+  .hero-items .craft-card { flex: none; }
+  .modal .craft-card { margin-bottom: 14px; }
+  @media (min-width: 1100px) {
+    .stage .craft-card.wide { display: grid; grid-template-columns: minmax(0, 1fr) 320px; grid-template-rows: auto 1fr; }
+    .stage .craft-card.wide .craft-label { grid-column: 1 / -1; }
+    .stage .craft-card.wide .rt-scroll { align-self: center; }
+    .stage .craft-card.wide .craft-info { border-top: none; border-left: 1px solid var(--border); }
+  }
+  @media (max-width: 1320px) {
+    .rt-tile { width: 92px; font-size: 11px; padding: 7px 4px; }
+    .rt-tile.rt-root { width: 180px; }
+    .rt-kids > .rt-node { padding-left: 2px; padding-right: 2px; }
+    .rt-kids .rt-alt { max-width: 92px; }
+    .rt-kids .rt-fee { max-width: 96px; padding: 2px 5px; }
+  }
+  @media (max-width: 620px) {
+    .stage { padding: 14px 10px; }
+    .rt-scroll { padding-left: 6px; padding-right: 6px; }
+  }
+  /* Tab Nhiệm Vụ */
+  .quest-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 14px; }
+  .quest-head {
+    display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 14px; text-align: left; cursor: pointer;
+    background: rgba(251, 191, 36, 0.06); border: none; border-bottom: 1px solid var(--border); color: #fff; font: inherit;
+  }
+  .quest-head:hover, .quest-head:focus-visible { background: var(--bg-hover); }
+  .quest-name { flex: 1; min-width: 0; font-size: 14px; font-weight: 700; line-height: 1.3; }
+  .quest-lv {
+    flex: none; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    color: var(--accent); background: var(--accent-soft); border: 1px solid rgba(245, 158, 11, 0.35);
+  }
+  .quest-card .craft-info { border-top: none; font-size: 13px; line-height: 1.5; }
+  .quest-card .item-chip { font-size: 12px; margin: 2px 2px 2px 0; }
+  .quest-reward { background: rgba(52, 211, 153, 0.06); }
+  .quest-at { margin-left: 6px; color: var(--text-dim); }
+  .quest-table { width: 100%; border-collapse: collapse; margin-top: 4px; }
+  .quest-table th, .quest-table td { padding: 5px 8px; border: 1px solid var(--border); text-align: left; }
+  .quest-table th { font-size: 11.5px; color: var(--text-dim); font-weight: 600; }
+  @media (min-width: 800px) { .quest-wide { grid-column: span 2; } }
 </style>
 </head>
 <body>
@@ -423,6 +540,7 @@
   </div>
   <nav class="tabs">
     <button class="tab-btn active" data-tab="roadmap">🗺️ Lộ Trình Lên Đồ</button>
+    <button class="tab-btn" data-tab="quests">📜 Nhiệm Vụ</button>
     <button class="tab-btn" data-tab="roles">👥 Chơi 3+ Người &amp; Vai Trò</button>
     <button class="tab-btn" data-tab="shops">🏪 Cửa Hàng &amp; NPC</button>
     <button class="tab-btn" data-tab="items">⚔️ Kho Trang Bị &amp; Công Thức</button>
@@ -434,12 +552,20 @@
   <!-- TAB 1: ROADMAP -->
   <section id="tab-roadmap" class="tab-panel active">
     <div class="intro-tip">
-      <strong>Mẹo mở đầu nhanh:</strong> Bấm vào <b>bất kỳ ô trang bị nào</b> bên dưới để xem mô tả đầy đủ, vị trí NPC bán và các công thức liên quan.
-      Đầu game ghé <b>Kevin</b> (Tiệm Trang Bị Sơ Cấp) mua <i>[Hạ Nhẫn] Giáp Tay / Giày / Băng Trán</i> + <i>Thuốc Kim Sang / Thế Thân Thuật</i>, đồng thời lưu ý mẹo nâng cấp giày khi định ghép <b>Ảnh Chi Ngọc</b>.
+      <strong>Mẹo mở đầu nhanh:</strong> Đầu game ghé <b>Kevin</b> (Tiệm Trang Bị Sơ Cấp) mua <i>[Hạ Nhẫn] Giáp Tay / Giày / Băng Trán</i> + <i>Thuốc Kim Sang / Thế Thân Thuật</i>, đồng thời lưu ý mẹo nâng cấp giày khi định ghép <b>Ảnh Chi Ngọc</b>.
       <br><b>Chơi tổ đội từ 3 người trở lên?</b> Xem ngay chi tiết Buff/Debuff 4 vai trò (<i>Thủ Hộ, Diệu Mộc, Tương Du, Kalami</i>), đồ độc quyền và 9 tính năng mở khóa tại:
       <button type="button" class="inline-tab-link" data-goto-tab="roles">👥 Mở Cẩm Nang 3+ Người &amp; Vai Trò →</button>
     </div>
     <div id="roadmap-container"></div>
+  </section>
+
+  <!-- TAB: QUESTS -->
+  <section id="tab-quests" class="tab-panel">
+    <div class="intro-tip">
+      <strong>Nguồn:</strong> bảng nhiệm vụ và thông báo trong map. Chỗ nào hai bên ghi số khác nhau thì ghi cả hai.
+      Bấm tên nhiệm vụ để xem mô tả gốc. Vị trí NPC trên bản đồ sẽ bổ sung sau.
+    </div>
+    <div id="quests-container"></div>
   </section>
 
   <!-- TAB 2: ROLES & 3+ PLAYERS -->
@@ -613,112 +739,541 @@ const AVAILABLE_ICONS = new Set(["btn10icon_ceda","btn11icon_3fdb","btn12icon_b0
     <span class="stat-pill"><b>${AVAILABLE_ICONS.size}</b> icon PNG</span>
   `;
 
+  // --- CÔNG THỨC GHÉP (Reverse Recipe) ---
+  // craft(món ra, cuộn ghép, [[nguyên liệu, số lượng, {note, or, fold}]], {times, pts, feeText, cond, alt, or, tag})
+  // fold: không mở cây con ở đây. tag: ghi chú phân biệt khi hai món trùng tên.
+  // Giá vàng/gỗ và NPC lấy tự động từ cuộn ghép trong GUIDE_DATA.
+  const CRAFT = Object.create(null);
+  function craft(id, by, need, opt) {
+    CRAFT[id] = Object.assign({ by, need: need.map(n => (Array.isArray(n) ? n : [n])).map(([nid, qty, x]) => Object.assign({ id: nid, qty: qty || 1 }, x)) }, opt);
+  }
+
+  const DPB = 'Điểm Phó Bản';
+  const COND_CHAN_DE = 'Danh hiệu Chân Đế Tiên Nhân: đạt Tiên Nhân tầng 35 rồi vượt Thí Luyện Cuối ở Đại Cóc Tiên Nhân.';
+  const COND_TIEN_30 = 'Mặc được khi đạt Tiên Nhân tầng 30 hoặc cấp Kage.';
+  const COND_TRUYEN_THUA = 'Tướng đã Chuyển Thế Thức Tỉnh hoặc nhận Truyền Thừa ở Lục Đạo Tiên Nhân. Cả hai đều cần Chân Đế Tiên Nhân và xong nhiệm vụ riêng của Đông Đông; Truyền Thừa cần thêm cấp 245.';
+  const COND_TRANG_SUC = 'Tướng không đeo được các trang sức này cùng lúc: để Trợ Thủ mang rồi ghép. Ghép xong món đồ bị khóa theo người chơi.';
+
+  // Nguồn của nguyên liệu gốc. Món mua được ở NPC thì tự hiện, không cần ghi ở đây.
+  const GEM_SWAP = ' Sai loại thì đổi ở tiệm Ae (50.000 vàng) hoặc Yorihime (100 điểm).';
+  const SRC = {
+    I07I: 'quái tu luyện hoặc Gói Quà Bí Ẩn.',
+    I07P: 'đổi 320 điểm ở Yorihime, xong Khảo Hạch Ám Bộ 1, hoặc trúng Đố Vui Có Thưởng (10%).',
+    I004: 'Kabuto Long Tiên rơi, hoặc đổi 2.200 điểm ở Yorihime.',
+    I0D2: 'Boss rơi (trận từ 5 người rơi 2–3 món).',
+    I0D3: 'Boss rơi (trận từ 5 người rơi 2–3 món).',
+    I080: 'Vĩ Thú rơi, Nhiệm Vụ Tổ Đội cấp 125, hoặc đổi 800 Điểm Phó Bản ở tiệm Ae.',
+    rin1: 'được tặng khi nhận Truyền Thừa Âm Lực / Dương Lực Lục Đạo, hoặc đạt 100% thành tựu.',
+    I0E0: 'Boss Thủ Hộ Thí Luyện (trận từ 3 người).',
+    I0E1: 'Boss Thủ Hộ Thí Luyện (trận từ 3 người).',
+    I0IO: 'đổi 750 Điểm Huyễn Tháp ở Uyên Thanh Thanh, hoặc Huyễn Tháp tầng 50.',
+    I0IM: 'Vùng Đất Thất Lạc, đổi 1.280 Điểm Huyễn Tháp ở Uyên Thanh Thanh, hoặc Huyễn Tháp tầng 80 / 120.',
+    I0A5: 'đổi 1.500 Điểm Thủ Nhà ở Douyin (chỉ 1 lần).',
+    I0BI: 'ghép ở Tao Bất Thấu, hoặc phó bản Thâm Nhập Làng Mưa.',
+    I09A: 'Cầu Phúc 10.000 vàng hoặc đổi 750 điểm ở Tao Bất Thấu; Kho Báu Dũng Giả.',
+    I09B: 'Cầu Phúc 50.000 vàng hoặc đổi 1.000 điểm ở Tao Bất Thấu; Rương Tiên Nhân.',
+    I095: 'Cầu Phúc 100.000 vàng (3%) hoặc đổi 1.350 điểm ở Tao Bất Thấu; đổi 1.350 Điểm Thủ Nhà ở Douyin (1 lần).',
+    I03P: 'Nhiệm Vụ Tổ Đội cấp 150 (hạ Kabuto).',
+    I03Q: 'nhận 1 lần ở Kim Tử khi Nhanh nhẹn gốc đạt 5.000 / 7.000 / 10.000 (Thường / Cao Thủ / Giải Trí).',
+    I06R: 'nhận 1 lần ở Kim Tử khi Trí tuệ gốc đạt 5.000 / 6.500 / 8.000 (Thường / Cao Thủ / Giải Trí).',
+    I03K: 'nhận 1 lần ở Kim Tử khi Sức mạnh gốc đạt 5.000 / 8.000 / 10.000 (Thường / Cao Thủ / Giải Trí).',
+    I0AW: 'nhận 1 lần ở Kim Tử khi Toàn thuộc tính gốc đạt 13.000 / 15.000 / 18.000 (Thường / Cao Thủ / Giải Trí).',
+    I0B4: 'nhận 1 lần ở Kim Tử khi đạt cấp 130 / 150 / 180 (Thường / Cao Thủ / Giải Trí), rồi nâng bằng Kết Tinh Vĩ Thú.',
+    I0AX: 'Nhiệm Vụ Tổ Đội cấp 125 (phong ấn Kinkaku và Ginkaku).',
+    I0AY: 'Nhiệm Vụ Tổ Đội cấp 125 (phong ấn Kinkaku và Ginkaku).',
+    I03L: 'đổi 900 điểm ở Yorihime.',
+    I09Z: 'ghép như Bước 1, hoặc mua thẳng: 198 gỗ ở Tao Bất Thấu / 1.500 điểm ở Yorihime.',
+    I0ET: 'chọn trong Rương Tự Chọn Bảo Vật Bậc Thấp.',
+    I0A2: 'mua 40 gỗ ở Douyin, hoặc đổi 900 điểm ở Yorihime.',
+    I0C8: 'lần đầu xong Nhiệm Vụ Tìm Nguồn Nước (giao cho Tình Báo Viên ở Khu Rừng Bí Ẩn), hoặc Đố Vui Có Thưởng.',
+    I0CG: 'xong Khảo Hạch Ám Bộ 1 ở Danzo (cấp 150, Thuộc tính chính gốc 4.000).',
+    I087: 'vượt Thí Luyện Cuối Của Tiên Nhân, mỗi người nhận 1 lần.',
+    I08W: 'Rương Tự Chọn Bộ Sáng Thế.'
+  };
+  ['I01Y', 'I022', 'I021', 'I024'].forEach(k => { SRC[k] = 'Kho Báu Dũng Giả (phong ấn Tam Vĩ), hoặc thành tựu 50%.' + GEM_SWAP; });
+  ['I00X', 'I020', 'I01Z', 'I023'].forEach(k => { SRC[k] = 'Rương Tiên Nhân, hoặc thành tựu 60%.' + GEM_SWAP; });
+  // Áp cho đồ chuyên thuộc của từng tướng. Karma (I0D4) là trang sức chung, map không ghi nguồn.
+  const SRC_EXCLUSIVE = 'xong Thử Thách Của Đông Đông (cấp 50, phong ấn Kinkaku hoặc Ginkaku).';
+
+  // Đồ khởi đầu. Mỗi lần nâng ở NPC Nâng Cấp Trang Bị lên 1 bậc.
+  const KAGE = 'Hạ Nhẫn → Trung Nhẫn → Thượng Nhẫn → Ám Bộ → Kage';
+  craft('I00K', 'I01H', ['I00I'], { times: 4 });
+  craft('I00E', 'I01I', ['I00J'], { times: 4, cond: ['Giày: dừng tay ở [Cấp Kage]. Nâng thêm 1 lần nữa là thành Tật Phong Hài, không ghép ngọc được.'] });
+  craft('I00L', 'I01J', ['I00P'], { times: 4 });
+  craft('I00Q', 'I01N', ['I00K', 'I00E', 'I00L']);
+  craft('I09Z', 'I0A8', ['I00Q'], {
+    feeText: '60.000 vàng/lần, mỗi cấp sau +10.000 · 15 lần · 100% thành công',
+    alt: ['Mua thẳng Ảnh Chi Ngọc +15: 198 gỗ ở Tao Bất Thấu, hoặc 1.500 điểm ở Yorihime.', 'Dùng Đá Cường Hóa / Đá Cường Hóa Thần thay cho vàng.', 'Sáng Thế Tiên Ngọc cường hóa lên được thành Ảnh Chi Ngọc +2.']
+  });
+  craft('I01F', 'I01L', ['I01B'], { times: 4 });
+  craft('I00V', 'I01K', ['I00R'], { times: 5 });
+  craft('I01G', 'I01I', ['I00J'], { times: 5 });
+  craft('I0CC', 'I0CD', ['I0C8'], { feeText: '35 gỗ/lần, mỗi cấp sau +10 gỗ · 4 lần' });
+  craft('I0CK', 'I0CE', ['I0CG'], {
+    times: 4,
+    cond: ['Mỗi Khảo Hạch Ám Bộ cho 1 lượt nâng. Cần cấp 150 và Thuộc tính chính gốc 4.000 / 15.000 / 30.000 / 50.000 cho Khảo Hạch 1 / 2 / 3 / 4.'],
+    alt: ['Nâng tối đa rồi, tốn 25 gỗ/lần để đổi ngẫu nhiên sang Mặt Nạ Cún Cưng, Cáo hoặc Huyễn Hồ. Đủ 10 lần được tự chọn.']
+  });
+
+  // Bộ trang bị: 4 nhánh cùng một khuôn. Thứ tự món: vũ khí, giáp, giày.
+  const BRANCHES = {
+    str: { label: 'Đánh Lan · tướng Sức mạnh', gem1: 'I01Y', by1: 'I036', set1: ['I02F', 'I029', 'I02L'], gem2: 'I00X', by2: 'I032', set2: ['I02K', 'I025', 'I02P'],
+      tien: ['I03M', 'I03X', 'I040'], tienFull: 'I07N', lucDao: 'I007', loanThan: 'I0DH', gem3: 'I04C', by3: 'I048', set3: ['I04I', 'I04O', 'I04K'], thanhLinh: 'I060', thuongCo: 'I081' },
+    agi: { label: 'Hút Sinh Lực · tướng Nhanh nhẹn', gem1: 'I022', by1: 'I037', set1: ['I02D', 'I02B', 'I02S'], gem2: 'I020', by2: 'I034', set2: ['I02E', 'I02A', 'I02Q'],
+      tien: ['I05I', 'I05J', 'I05W'], tienFull: 'I07L', lucDao: 'I009', loanThan: 'I0DI', gem3: 'I04D', by3: 'I049', set3: ['I04G', 'I04Q', 'I04M'], thanhLinh: 'I05Z', thuongCo: 'I082' },
+    int: { label: 'Đa Mục Tiêu · tướng Trí tuệ', gem1: 'I021', by1: 'I035', set1: ['I02H', 'I027', 'I02N'], gem2: 'I01Z', by2: 'I033', set2: ['I02G', 'I028', 'I02M'],
+      tien: ['I070', 'I071', 'I072'], tienFull: 'I07O', lucDao: 'I01W', loanThan: 'I0DG', gem3: 'I04E', by3: 'I04A', set3: ['I04H', 'I04P', 'I04L'], thanhLinh: 'I062', thuongCo: 'I083' },
+    def: { label: 'Phòng Thủ · đỡ đòn', gem1: 'I024', by1: 'I038', set1: ['I02I', 'I02C', 'I02O'], gem2: 'I023', by2: 'I039', set2: ['I02J', 'I026', 'I02R'],
+      tien: ['I079', 'I07A', 'I07B'], tienFull: 'I07M', lucDao: 'I08B', loanThan: 'I0DJ', gem3: 'I04F', by3: 'I04B', set3: ['I04J', 'I04R', 'I04N'], thanhLinh: 'I061', thuongCo: 'I084' }
+  };
+  const BASE_SET = ['I01F', 'I00V', 'I01G'];
+  const GENESIS_SET = ['I08U', 'I08T', 'I08V'];
+  for (const b of Object.values(BRANCHES)) {
+    for (let k = 0; k < 3; k++) {
+      craft(b.set1[k], b.by1, [[BASE_SET[k], 1, { or: [GENESIS_SET[k]] }], b.gem1]);
+      craft(b.set2[k], b.by2, [b.set1[k], b.gem2]);
+      craft(b.tien[k], 'I07K', [b.set2[k], 'I07I'], { cond: [COND_TIEN_30] });
+      craft(b.set3[k], b.by3, [b.set2[k], b.gem3]);
+    }
+    craft(b.tienFull, '', b.tien.map(id => [id, 1, { note: 'cường hóa ★★' }]).concat(['I07P']), {
+      feeText: 'Bấm dùng Đá Dung Hợp',
+      cond: ['3 món (Tiên) phải cường hóa đủ ★★ bằng Đá Cường Hóa (35 điểm/viên ở Yorihime) và nằm chung trong túi đồ.', COND_TIEN_30]
+    });
+    craft(b.lucDao, 'I002', [b.tienFull, 'I004'], { cond: [COND_CHAN_DE] });
+    craft(b.loanThan, 'I0DK', [b.lucDao, 'I0D3', 'I0D2'], { pts: [2000, DPB], cond: ['Mặc Loạn Thần cần tướng đã nhận Truyền Thừa hoặc Thức Tỉnh.'] });
+    craft(b.thanhLinh, 'I063', b.set3.concat(['I05Y']));
+    craft(b.thuongCo, '', [b.thanhLinh, 'I087'], { feeText: 'Ghép với Hồn Thạch Thượng Cổ' });
+  }
+  craft('I00Z', 'I01M', ['I08W', 'I00Y']);
+
+  // Trang sức & Vĩ Thú
+  craft('I07W', 'I07Z', ['I080', ['I01O', 30]], { pts: [500, DPB], cond: ['Đeo Sức Mạnh Vĩ Thú cần Tiên Nhân tầng 30 hoặc Ám Bộ.'] });
+  craft('I090', 'I08Z', ['rin1', 'I07W'], { cond: [COND_CHAN_DE] });
+  // I0A0 trùng tên với I090 trong game, chỉ khác là đã phong ấn Ảnh Chi Ngọc +15.
+  craft('I0A0', '', ['I090', ['I09Z', 1, { fold: true }], 'I0A2'], {
+    feeText: 'Bấm dùng Quyển Phong Ấn', tag: 'đã phong ấn Ngọc +15',
+    cond: ['Phải phong ấn Ảnh Chi Ngọc +15 vào Sáng Thế Tiên Hồn trước khi ghép Ngọn Lửa Truyền Thừa: bấm Quyển Phong Ấn rồi chọn Sáng Thế Tiên Hồn. Tên món không đổi, nhận ra bằng dòng “Phong ấn: [Ảnh Chi Ngọc +15]”.']
+  });
+  craft('I0BV', 'I0BW', ['I0A0', 'prvt', 'I0AH'], { cond: [COND_CHAN_DE] });
+  const MERGE = { feeText: 'Bấm vào 1 món để gộp', cond: ['Gộp 2 thành 1: để 2 món giống nhau trong cùng túi đồ rồi bấm chuột trái vào 1 món. Không cần NPC, không tốn phí.'] };
+  craft('I09B', '', [['I09A', 2]], MERGE);
+  craft('I095', '', [['I09B', 2]], MERGE);
+  craft('I0BI', 'I0BK', [['I095', 3]], { pts: [500, 'điểm'], cond: [COND_TRANG_SUC] });
+  const GOD_JEWELS = ['hval', 'bgst', 'I0EJ'];
+  GOD_JEWELS.forEach(k => craft(k, 'I0BY', ['rst1', 'I0BI'], { or: GOD_JEWELS.filter(x => x !== k), alt: ['Rương Tự Chọn Trang Sức Thần: Huyễn Tháp tầng 150 / 180.'] }));
+  craft('I09C', 'I09D', ['I09A', 'I09B', 'I095'], { cond: [COND_TRANG_SUC] });
+  craft('I0H5', 'I0H6', ['I0ET', 'I0BI'], { pts: [2200, DPB] });
+  craft('I0E5', 'I0E6', ['I0E0', 'I0E1'], { pts: [850, DPB] });
+  craft('I0IS', 'I0IT', ['I0E0', 'I0IO'], { pts: [650, DPB] });
+  craft('I0DC', 'I0DD', ['I0A5', 'I0D3', 'I0D2'], { pts: [1000, DPB] });
+
+  // Siêu Thần Khí
+  const RELICS = [['I0DA', 'I03P', 'I03Q'], ['I0IE', 'I0B4'], ['I0IZ', 'I03L'], ['I0J1', 'I06R'], ['I0J2', 'I03K'], ['I0J9', 'I0AY'], ['I0JA', 'I0AX'], ['I0J8', 'I0AW']];
+  for (const [out, a, b] of RELICS) craft(out, 'I0DB', [a, b || 'I0IM'], { pts: [1500, DPB] });
+  CRAFT.I0IE.cond = ['Lục Đạo Tiên Trượng phải là bản cuối (nâng hết bằng Kết Tinh Vĩ Thú).'];
+
+  // Đại Chuyên Thuộc: [cuộn, điểm, nguyên liệu chung, [[tướng, chuyên thuộc, món ra, món ra thứ 2, nguyên liệu riêng]]]
+  const HERO_CRAFT = [];
+  [
+    ['I0DZ', 0, [], [
+      ['Uzumaki Naruto', 'I042', 'I0DX', '', 'I0D3'], ['Lục Đạo Naruto', 'I0BU', 'I0FA', '', 'I0D3'], ['Naruto Đệ Thất', 'I0GO', 'I0GP', 'I0GQ', 'I0D3'],
+      ['Senju Hashirama', 'I05O', 'I0GZ', '', 'I0D3'], ['Uchiha Sasuke', 'I05D', 'I0DY', 'I0EH', 'I0D2'], ['Uchiha Madara', 'I07U', 'I0FI', 'I0FH', 'I0D2'],
+      ['Lục Đạo Madara', 'I0AG', 'I0EU', '', 'I0D2'], ['Indra', 'I0O7', 'I0O8', '', 'I0D2']]],
+    ['I0ES', 0, ['I0D3', 'I0D2'], [['Zetsu', 'I03U', 'I0EQ'], ['Kaguya', 'I0JK', 'I0JL']]],
+    ['I0DP', 0, ['I03L'], [['Uchiha Obito', 'I07T', 'I0DO'], ['Hatake Kakashi', 'I05F', 'I0DN']]],
+    ['I0DF', 0, ['I03L'], [['Lục Đạo Obito', 'I0AA', 'I0DE']]],
+    ['I0DQ', 200, ['I09B'], [['Hyuga Hinata', 'I092', 'I0DR'], ['Uzumaki Naruto', 'I042', 'I0DS'], ['Hyuga Neji', 'I088', 'I0FY']]],
+    ['I0EM', 550, ['I09B'], [['Kimimaro', 'I05K', 'I0EL'], ['Guren', 'I06U', 'I0EN'], ['Gaara', 'I05N', 'I0EV'], ['Haku', 'I05S', 'I0FC'],
+      ['Akimichi Choji', 'I06K', 'I0I3'], ['Nara Shikamaru', 'I07S', 'I0I7'], ['Itachi Ám Bộ', 'I0IX', 'I0IY']]],
+    ['I0ER', 550, ['I09B'], [['Tsunade', 'I09E', 'I0EP'], ['Haruno Sakura', 'I06C', 'I0EO'], ['Might Guy', 'I05X', 'I0EW'], ['Raikage', 'I08S', 'I0G1'],
+      ['Senju Tobirama', 'I05R', 'I0GL'], ['Sarutobi Hiruzen', 'I05U', 'I0H0'], ['Onoki', 'I089', 'I0HZ'], ['Terumi Mei', 'I05V', 'I0I0'],
+      ['Orochimaru', 'I09K', 'I0JB'], ['Killer Bee', 'I01X', 'I0JQ']]],
+    ['I0E8', 600, ['I09Z'], [['Namikaze Minato', 'I05P', 'I0E7', 'I0EE']]],
+    ['I0DU', 600, ['I09Z'], [['Sai', 'I06G', 'I0DT']]],
+    ['I0DW', 600, ['I09B'], [['Kabuto Tiên Nhân', 'I0BJ', 'I0DV']]],
+    ['I0EA', 0, ['I0CP'], [['Shimura Danzo', 'I03B', 'I0E9']]],
+    ['I0CR', 0, ['I0CP'], [['Uchiha Shisui', 'I0BO', 'I0CO']]],
+    ['I0CS', 0, ['I0CP'], [['Uchiha Itachi', 'I065', 'I0CQ']]],
+    ['I0CT', 0, ['I095'], [['Konan', 'I03A', 'I0CV'], ['Jiraiya', 'I08I', 'I0CU'], ['Yahiko (Thiên Đạo)', 'I05L', 'I0CX'], ['Nagato', 'I0GW', 'I0CW']]],
+    ['I0F8', 0, ['I095'], [['Kakuzu', 'I0AF', 'I0F7'], ['Deidara', 'I06J', 'I0F9'], ['Hoshigaki Kisame', 'I05G', 'I0GK'], ['Hidan', 'I0AE', 'I0GM'],
+      ['Sasori Cát Đỏ', 'I06F', 'I0H7'], ['Obito Hồng Nguyệt', 'I0I4', 'I0I5'], ['Obito Cuồng Nộ', 'I0NS', 'I0NT']]],
+    ['I0DM', 0, ['I0D4'], [['Kinshiki', 'I0BR', 'I0DL'], ['Momoshiki', 'I0FD', 'I0FE'], ['Toneri', 'I0FF', 'I0FG'], ['Otsutsuki Isshiki', 'I0J3', 'I0J4']]],
+    ['I0D9', 0, ['I0D4'], [['Uzumaki Boruto', 'I0BQ', 'I0D8']]]
+  ].forEach(([by, pts, common, heroes]) => heroes.forEach(([hero, own, out, out2, extra]) => {
+    const need = [[own, 1, { note: 'chuyên thuộc' }]].concat(common, extra ? [extra] : []);
+    craft(out, by, need, { pts: pts ? [pts, DPB] : null, or: out2 ? [out2] : null, cond: [COND_TRUYEN_THUA] });
+    if (out2) craft(out2, by, need, { pts: pts ? [pts, DPB] : null, or: [out], cond: [COND_TRUYEN_THUA] });
+    HERO_CRAFT.push({ hero, out });
+  }));
+  CRAFT.I0E7.cond = CRAFT.I0EE.cond = ['Bắt buộc đã nhận Truyền Thừa ở Lục Đạo Tiên Nhân (Chân Đế Tiên Nhân, xong nhiệm vụ riêng của Đông Đông, cấp 245).', 'Kunai Phi Lôi Thần lúc mới nhận chưa có thuộc tính: hạ kẻ địch để nâng cấp trước.'];
+
+  const fmtNum = n => n.toLocaleString('vi-VN');
+  function craftFee(c) {
+    const by = itemById[c.by];
+    const f = { gold: 0, lumber: 0, pts: {} };
+    if (by && !c.feeText) { f.gold = by.gold * (c.times || 1); f.lumber = by.lumber * (c.times || 1); }
+    if (c.pts) f.pts[c.pts[1]] = c.pts[0];
+    return f;
+  }
+  function feeParts(f) {
+    const p = [];
+    if (f.gold) p.push(`🪙 ${fmtNum(f.gold)} vàng`);
+    if (f.lumber) p.push(`🪵 ${fmtNum(f.lumber)} gỗ`);
+    for (const k of Object.keys(f.pts)) p.push(`◆ ${fmtNum(f.pts[k])} ${k}`);
+    return p;
+  }
+
+  function craftNode(n, depth, root) {
+    const it = itemById[n.id];
+    if (!it) return '';
+    const c = CRAFT[n.id];
+    const open = !!c && depth > 0 && !n.fold;
+    const note = n.note || (c && c.tag);
+    const price = !open && it.shops.length && (it.gold || it.lumber) ? feeParts({ gold: it.gold, lumber: it.lumber, pts: {} }).join(' ') : '';
+    const alts = (root ? c && c.or : n.or) || [];
+    let fee = '';
+    if (open) {
+      const parts = c.feeText ? [c.feeText] : feeParts(craftFee(c));
+      if (c.times) parts.push(`(${c.times} lần)`);
+      fee = `<span class="rt-up" aria-hidden="true">▲</span><span class="rt-fee">${parts.map(p => `<span>${escapeHtml(p)}</span>`).join('') || 'Không tốn phí'}</span>`;
+    }
+    return `<li class="rt-node">
+      <button type="button" class="rt-tile ${root ? 'rt-root' : open ? 'rt-mid' : ''}" data-item="${it.id}" title="${escapeHtml(it.name)} [${it.id}]">
+        <span class="rt-ico">${iconHtml(it.icon_slug, root ? 'icon-xl' : 'icon-md', it.name)}${n.qty > 1 ? `<b class="rt-qty">×${n.qty}</b>` : ''}</span>
+        <span class="rt-name">${escapeHtml(it.name)}</span>
+        ${note ? `<span class="rt-note">${escapeHtml(note)}</span>` : ''}
+        ${price ? `<span class="rt-price">${price}</span>` : ''}
+        ${c && !open ? '<span class="rt-more">🔨 cách ghép</span>' : ''}
+      </button>
+      ${alts.length ? `<div class="rt-alt">${root ? 'hoặc tự chọn' : 'hoặc'} ${alts.map(a => itemChipHtml(a)).join('')}</div>` : ''}
+      ${open ? `${fee}<ul class="rt-kids">${c.need.map(x => craftNode(x, depth - 1, false)).join('')}</ul>` : ''}
+    </li>`;
+  }
+
+  // Gom nguyên liệu gốc, phí, NPC và điều kiện của đúng phần cây đang hiện.
+  function craftSummary(id, depth) {
+    const s = { leaves: new Map(), fee: { gold: 0, lumber: 0, pts: {} }, extra: [], npcs: [], cond: [], alt: [], steps: 0 };
+    const add = (arr, v) => { if (v && !arr.includes(v)) arr.push(v); };
+    (function walk(nid, qty, d, fold) {
+      const c = CRAFT[nid];
+      if (!c || d <= 0 || fold) { s.leaves.set(nid, (s.leaves.get(nid) || 0) + qty); return; }
+      s.steps++;
+      c.need.forEach(n => walk(n.id, n.qty * qty, d - 1, n.fold));
+      const f = craftFee(c);
+      s.fee.gold += f.gold * qty; s.fee.lumber += f.lumber * qty;
+      for (const k of Object.keys(f.pts)) s.fee.pts[k] = (s.fee.pts[k] || 0) + f.pts[k] * qty;
+      if (c.feeText && itemById[c.by]) add(s.extra, itemById[c.by].name);
+      if (itemById[c.by]) itemById[c.by].shops.slice(0, 1).forEach(sid => add(s.npcs, shopById[sid].name));
+      (c.cond || []).forEach(x => add(s.cond, x));
+      (c.alt || []).forEach(x => add(s.alt, x));
+    })(id, 1, depth);
+    return s;
+  }
+
+  function craftCardHtml(id, opt) {
+    const o = Object.assign({ depth: 9, label: '', wide: false }, opt);
+    const s = craftSummary(id, o.depth);
+    const list = xs => xs.length === 1 ? xs[0] : `<ul>${xs.map(x => `<li>${x}</li>`).join('')}</ul>`;
+    const row = (cls, title, body) => body ? `<div class="${cls}"><dt>${title}</dt><dd>${body}</dd></div>` : '';
+    const src = [...s.leaves.keys()].map(k => {
+      const it = itemById[k];
+      const from = SRC[k] ? escapeHtml(SRC[k])
+        : it.shops.length ? `mua ở ${escapeHtml(shopById[it.shops[0]].name)}.`
+        : CRAFT[k] ? 'ghép riêng, bấm vào ô để xem.'
+        : it.category === 'exclusive' && k !== 'I0D4' ? escapeHtml(SRC_EXCLUSIVE)
+        : '<span class="ci-unknown">không bán ở NPC, thường do quay hoặc boss rơi (sẽ bổ sung).</span>';
+      return { names: [it.name], from };
+    }).reduce((acc, x) => {
+      const same = acc.find(y => y.from === x.from);
+      if (same) same.names.push(...x.names); else acc.push(x);
+      return acc;
+    }, []).map(x => `<b>${escapeHtml(x.names.join(', '))}:</b> ${x.from}`);
+    let total = '';
+    if (s.steps > 1) {
+      const fee = feeParts(s.fee).concat(s.extra.map(x => `phí ${x}`)).join(' + ');
+      total = [...s.leaves].map(([k, q]) => `<b>${q}×</b> ${escapeHtml(itemById[k].name)}`).join(' · ') + (fee ? `<br>Tổng phí ghép: <b>${escapeHtml(fee)}</b>` : '');
+    }
+    return `<article class="craft-card ${o.wide ? 'wide' : ''}">
+      ${o.label ? `<div class="craft-label">${escapeHtml(o.label)}</div>` : ''}
+      <div class="rt-scroll"><ul class="rt">${craftNode({ id, qty: 1 }, o.depth, true)}</ul></div>
+      <dl class="craft-info">
+        ${row('ci-cond', '🔒 Điều kiện', s.cond.length ? list(s.cond.map(escapeHtml)) : '')}
+        ${row('', '🏪 Ghép tại', escapeHtml(s.npcs.join(' → ')))}
+        ${row('', '🧺 Gom đủ từ đầu', total)}
+        ${row('', '📍 Kiếm nguyên liệu', list(src))}
+        ${row('', '🔁 Cách khác', s.alt.length ? list(s.alt.map(escapeHtml)) : '')}
+      </dl>
+    </article>`;
+  }
+  // Cây rộng hơn khung thì cuộn sẵn vào giữa để thấy món thành phẩm.
+  function centerTrees(root) {
+    root.querySelectorAll('.rt-scroll').forEach(el => {
+      el.classList.toggle('is-wide', el.scrollWidth > el.clientWidth + 1);
+      el.scrollLeft = (el.scrollWidth - el.clientWidth) / 2;
+    });
+  }
+
   // --- TAB 1: ROADMAP ---
+  let activeBranch = 'str';
+  let activeHero = 'Uzumaki Naruto';
+  const cards = list => `<div class="craft-grid">${list.map(([id, opt]) => craftCardHtml(id, opt)).join('')}</div>`;
+  const branchRow = () => `<div class="branch-row"><span>Chọn nhánh:</span>${Object.keys(BRANCHES).map(k =>
+    `<button type="button" class="role-filter-btn ${k === activeBranch ? 'active' : ''}" data-branch="${k}">${BRANCHES[k].label}</button>`).join('')}</div>`;
+  const heroNames = [...new Set(HERO_CRAFT.map(x => x.hero))].sort((a, b) => a.localeCompare(b, 'vi'));
+
   const ROADMAP = [
     {
-      title: 'Bước 1 — Khởi Đầu, Khung Đồ Cơ Bản & Ảnh Chi Ngọc',
-      tag: 'Đầu game',
-      desc: 'Mua đồ sơ cấp tại Tiệm Trang Bị Sơ Cấp (Kevin), nâng cấp tại NPC Nâng Cấp Trang Bị để ghép Ảnh Chi Ngọc (+0 → +15 → Biểu Tượng) làm xương sống chỉ số.',
-      boxes: [
-        {
-          title: 'Dược phẩm & Sinh tồn đầu game',
-          rows: [['I001', 'I005', 'ankh', 'I01O', 'I0AH', 'I03C']],
-          note: 'Mua tại Quái Điểm Điểm & Gilgamesh. Luôn mang Thế Thân Thuật và Kunai Thuấn Thân khi đi farm/boss.'
-        },
-        {
-          title: 'Khung 3 món Hạ Nhẫn → Ảnh Chi Ngọc',
-          rows: [
-            ['I00I', '→', 'I01H', '→', 'I00K'],
-            ['I00J', '→', 'I01I', '→', 'I00E'],
-            ['I00P', '→', 'I01J', '→', 'I00L'],
-            ['I01N', '→', 'I00Q', '→', 'I0A8', '→', 'I09Z', '→', 'I01M']
-          ],
-          note: '⚠️ Lưu ý từ map: Giày I01I nâng quá tay sẽ thành Tật Phong Hài (I01G) — người ghép Ảnh Chi Ngọc cần dừng đúng mốc Cấp Kage!',
-          warn: true
-        },
-        {
-          title: 'Vũ khí, Giáp & Nâng Cấp Phụ',
-          rows: [
-            ['I01B', '→', 'I01L', '→', 'I01F'],
-            ['I00R', '→', 'I01K', '→', 'I00V'],
-            ['I0CD', 'I0CE', 'I0CF', 'I006']
-          ],
-          note: 'Dùng Vận Mệnh Bảo Thạch (I01M) rèn Ảnh Chi Ngọc +15 / Sáng Thế Tiên Ngọc thành Biểu Tượng [Ảnh Chi Ngọc].'
-        }
-      ]
+      key: 'dau-game', nav: '1. Đầu game', title: 'Bước 1 — Khởi Đầu & Ảnh Chi Ngọc', tag: 'Đầu game',
+      desc: 'Mua đồ [Hạ Nhẫn] ở Kevin, nâng dần tại NPC Nâng Cấp Trang Bị. Ảnh Chi Ngọc là xương sống chỉ số, lên trước tiên.',
+      body: () => `
+        <div class="chip-row" style="margin-bottom:14px"><b style="font-size:13px">Luôn mang theo:</b>${['I001', 'I005', 'ankh', 'I01O', 'I0AH', 'I03C'].map(id => itemChipHtml(id)).join('')}</div>
+        ${cards([['I09Z', { wide: true, label: `Ảnh Chi Ngọc — mỗi món nâng 4 lần: ${KAGE}` }]])}
+        <h3 class="stage-sub">Phôi để rèn bộ ở Bước 2</h3>
+        <p class="stage-desc">Nâng dần tốn đúng bằng giá mua thẳng ở Kevin (25.000 / 18.000 / 17.000 vàng), chỉ khác là chia nhỏ được tiền.</p>
+        ${cards([['I01F', { label: 'Vũ khí' }], ['I00V', { label: 'Áo giáp' }], ['I01G', { label: 'Giày' }]])}
+        <h3 class="stage-sub">Đồ đội đầu (nâng dần cả trận)</h3>
+        ${cards([['I0CC', { label: 'Băng Trán Konoha' }], ['I0CK', { label: 'Mặt Nạ Ám Bộ' }]])}`
     },
     {
-      title: 'Bước 2 — Rèn 1 Trong 4 Nhánh Bộ Sơ–Trung Cấp',
-      tag: 'Giữa game',
-      desc: 'Tại Tiệm Rèn Bộ Trang Bị Của Ae (n009), chọn 1 trong 4 nhánh dựa theo thuộc tính chính hoặc lối chơi (Chân · Lôi Thần Kiếm + Long Lân Khải Giáp làm phôi).',
-      boxes: [
-        { title: 'Nhánh 1: Huyễn Ảnh → Bất Động Minh Vương', rows: [['I036', '→', 'I032']], note: 'Hợp tướng Sức mạnh / Đánh lan / Trụ giao tranh.' },
-        { title: 'Nhánh 2: Thần Vũ → Hỗn Nguyên', rows: [['I037', '→', 'I034']], note: 'Hợp tướng Nhanh nhẹn / Sát thương vật lý.' },
-        { title: 'Nhánh 3: Thiên Huyễn → Thiên Nộ', rows: [['I035', '→', 'I033']], note: 'Hợp tướng Trí tuệ / Pháp thuật / Chakra.' },
-        { title: 'Nhánh 4: Dũng Giả → Hokage', rows: [['I038', '→', 'I039']], note: 'Hướng cân bằng / Phòng thủ & Công thủ toàn diện.' }
-      ]
+      key: 'bo', nav: '2. Bộ trang bị', title: 'Bước 2 — Rèn Bộ Bậc 1 → Bậc 2', tag: 'Giữa game',
+      desc: 'Chọn 1 trong 4 nhánh theo tướng. Mỗi món = phôi + bảo thạch bậc 1, rồi thêm bảo thạch bậc 2. Món Sáng Thế dùng thay phôi được.',
+      body: () => branchRow() + cards(['Vũ khí', 'Áo giáp', 'Giày'].map((label, k) => [BRANCHES[activeBranch].set2[k], { depth: 2, label }]))
     },
     {
-      title: 'Bước 3 — Nâng Lên Tứ Thánh Thú, Thánh Linh & Vũ Khí Thượng Cổ',
-      tag: 'Giữa → Cuối',
-      desc: 'Thu thập Bảo Thạch Tứ Thú (có thể đổi tại Ae - I05B hoặc điểm Yorihime - I08G) để nâng cấp bộ bước 2 thành Bộ Tứ Thú, sau đó rèn Thánh Linh và săn vũ khí Thượng Cổ.',
-      boxes: [
-        { title: '4 Bộ Tứ Thánh Thú', rows: [['I048', 'I049'], ['I04A', 'I04B']], note: 'Bất Động → Bạch Hổ • Hỗn Nguyên → Thanh Long • Thiên Nộ → Chu Tước • Hokage → Huyền Vũ.' },
-        { title: 'Bảo Thạch & Rèn Thánh Linh', rows: [['I04C', 'I04D', 'I04E', 'I04F'], ['I05B', 'I063']], note: 'Đủ Bộ Thánh Thú + Tinh Hoa Thánh Linh để rèn Bộ Thánh Linh.' },
-        { title: '4 Vũ Khí Thượng Cổ', rows: [['I081', 'I082'], ['I083', 'I084']], note: 'Bàn Cổ Bạch Hổ (STR) • Viêm Đế Thanh Long (AGI) • Phục Hy Chu Tước (INT) • Hiên Viên Huyền Vũ (Phòng thủ).' }
-      ]
+      key: 'tien-nhan', nav: '3. Bộ Tiên Nhân', title: 'Bước 3 — Bộ Tiên Nhân', tag: 'Giữa → Cuối',
+      desc: 'Mỗi món bậc 2 thêm Đá Tu Luyện thành món (Tiên). Cường hóa đủ sao rồi gộp 3 món thành 1 để trống ô đồ.',
+      body: () => branchRow() + cards([[BRANCHES[activeBranch].tienFull, { depth: 2, wide: true, label: BRANCHES[activeBranch].label }]])
     },
     {
-      title: 'Bước 4 — Tiên Nhân → Lục Đạo → Loạn Thần',
-      tag: 'Cuối game',
-      desc: 'Hoàn thành Tu Luyện Tiên Nhân tại Đại Cóc Tiên Nhân (n012), đổi Tinh Hoa Vĩ Thú / Di Vật Tiên Nhân để chế tạo Bộ Tiên Nhân → Bộ Lục Đạo → Bộ Loạn Thần.',
-      boxes: [
-        { title: 'Tiên Nhân & Bộ Tiên Nhân', rows: [['I03F', '→', 'I086', '→', 'I07K'], ['I004', 'I0HY']], note: 'Bộ Tiên Nhân cần Đá Tu Luyện x3 (nhớ kiểm tra yêu cầu danh hiệu Chân Đế Tiên Nhân).' },
-        { title: 'Bộ Lục Đạo (4 nhánh)', rows: [['I002'], ['I007', 'I009', 'I01W', 'I08B']], note: 'Trấn Hải (+STR) • Cửu U (+AGI) • Huyễn Lôi (+INT/Choáng) • Sí Diễm (25% miễn nhiễm ST — lưu ý Guy & Neji).' },
-        { title: 'Rèn Bộ Loạn Thần', rows: [['I0DK'], ['I0DH', 'I0DI', 'I0DG', 'I0DJ']], note: 'Rèn tại Lãng Khách Nhẫn Giới (n03X), cần tiêu hao 2000 điểm phó bản để nâng từ bộ Lục Đạo.' }
-      ]
+      key: 'luc-dao', nav: '4. Lục Đạo → Loạn Thần', title: 'Bước 4 — Lục Đạo → Loạn Thần', tag: 'Cuối game',
+      desc: 'Khảm Di Vật Tiên Nhân để lên Lục Đạo, sau đó dùng Dương Lực + Âm Lực để lên Loạn Thần.',
+      body: () => branchRow() + cards([[BRANCHES[activeBranch].loanThan, { depth: 2, wide: true, label: BRANCHES[activeBranch].label }]])
     },
     {
-      title: 'Bước 5 — Vĩ Thú, Sáng Thế, Trang Sức & Siêu Thần Khí',
-      tag: 'Trang sức cuối',
-      desc: 'Các món trang sức tối thượng quyết định sức mạnh late game (ghép tại Trung Tâm Đổi Điểm Của Yorihime n017, Bảo Vật Lục Đạo Kim Tử n00N, Uyên Thanh Thanh n04Y và Lãng Khách Nhẫn Giới n03X).',
-      boxes: [
-        { title: 'Vĩ Thú → Sáng Thế → Truyền Thừa', rows: [['I07Z', '→', 'I08Z', '→', 'I0BW']], note: 'Gom điểm tích lũy + 30 Thế Thân Phù (Lớn) ghép Sức Mạnh Vĩ Thú rồi lên Sáng Thế Tiên Hồn → Ngọn Lửa Truyền Thừa.' },
-        { title: 'Trang Sức Đỉnh Cao', rows: [['I09D', 'I0BK', 'I0BY', 'I0BZ'], ['I0H6', 'I0E6', 'I0IT']], note: 'Quỳnh Khúc Ngọc, Thần Chi Ngữ, Quang Minh & Hắc Ám, Nữ Thần Sa Ngã, Chiêu Tài Phúc Bảo.' },
-        { title: 'Siêu Thần Khí', rows: [['I0DB']], note: 'Tiêu hao 1500 điểm phó bản tại Lãng Khách Nhẫn Giới (n03X): hợp thành Linh Kiếm Totsuka + Gương Yata...' }
-      ]
+      key: 'trang-suc', nav: '5. Trang sức & Vĩ Thú', title: 'Bước 5 — Trang Sức & Vĩ Thú', tag: 'Cuối game',
+      desc: 'Đọc từ dưới lên: ô dưới cùng là thứ phải đi kiếm, ô trên cùng là món cuối.',
+      body: () => cards([
+        ['I0BV', { wide: true, label: 'Biểu tượng cuối: Vĩ Thú → Sáng Thế → phong ấn Ngọc +15 → Truyền Thừa' }],
+        ['hval', { wide: true, label: 'Trang Sức Thần (tự chọn 1 trong 3)' }],
+        ['I0H5', { depth: 1, label: 'Sát thương + bạo kích' }],
+        ['I09C', { depth: 1, label: 'Làm mới hồi chiêu' }],
+        ['I0DC', { label: 'Buff kết giới, mạnh nhất với Thủ Hộ' }],
+        ['I0E5', { label: 'Tướng Trí tuệ' }],
+        ['I0IS', { label: 'Leo Huyễn Tháp (Tương Du, Kalami)' }]
+      ])
     },
     {
-      title: 'Bước 6 — Ghép Đồ Chuyên Thuộc Tướng & Thức Tỉnh Cao Cấp',
-      tag: 'Đột phá',
-      desc: 'Kết hợp Trang bị chuyên thuộc của tướng với các bùa/đạo cụ phó bản tại Lục Đạo Tiên Nhân (n02K), Danzo (n03L), Lãng Khách Nhẫn Giới (n03X), Douyin (n003), Tao Bất Thấu (n00U) & Jiraiya (hmpr).',
-      boxes: [
-        { title: 'Lục Đạo Tiên Nhân (n02K) & Lãng Khách Nhẫn Giới (n03X)', rows: [['I0DZ', 'I0ES', 'I0DF'], ['I0DM', 'I0D9', 'I0DD']], note: 'Indra & Asura, Bạo Thần Kaguya, Otsutsuki, Karma Momoshiki, Nụ Hôn Thủy Tổ...' },
-        { title: 'Danzo (n03L) & Douyin (n003)', rows: [['I0CR', 'I0CS', 'I0EA', 'I0DU'], ['I0ER', 'I0EM', 'I0E8', 'I0DQ']], note: 'Loa Toàn Kiếm Susanoo, Mangekyo Sharingan, Người Của Root, Tia Chớp Thời Không...' },
-        { title: 'Tao Bất Thấu (n00U) & Jiraiya (hmpr)', rows: [['I0F8', 'I0DW', 'I0CT']], note: 'Kiến Tạo Hòa Bình (Akatsuki), Tìm Kiếm Chân Lý (Kabuto), Tiểu Đội Ếch (Jiraiya).' }
-      ]
+      key: 'than-khi', nav: '6. Siêu Thần Khí', title: 'Bước 6 — Siêu Thần Khí', tag: 'Cuối game',
+      desc: 'Thần Khí gốc + Ki Bạn Diễn Tinh. Riêng Kiếm Totsuka & Gương Yata ghép từ 2 Thần Khí với nhau.',
+      body: () => cards(RELICS.map(([out]) => [out, {}]))
+    },
+    {
+      key: 'chuyen-thuoc', nav: '7. Đại Chuyên Thuộc', title: 'Bước 7 — Đại Chuyên Thuộc Theo Tướng', tag: 'Đột phá',
+      desc: 'Trang bị chuyên thuộc của tướng + trang sức hoặc nguyên liệu Lục Đạo. Chọn tướng của bạn:',
+      body: () => `<div class="branch-row">${heroNames.map(h => `<button type="button" class="role-filter-btn ${h === activeHero ? 'active' : ''}" data-hero-craft="${escapeHtml(h)}">${escapeHtml(h)}</button>`).join('')}</div>`
+        + cards(HERO_CRAFT.filter(x => x.hero === activeHero).map(x => [x.out, { depth: 1, label: x.hero }]))
     }
   ];
 
   const rmCont = document.getElementById('roadmap-container');
-  rmCont.innerHTML = ROADMAP.map(st => `
-    <div class="stage">
+  rmCont.innerHTML = `
+    <div class="craft-legend">
+      <b>Cách đọc cây:</b>
+      <span>Ô viền cam trên cùng = <b>món thành phẩm</b></span>
+      <span><b>▲</b> = ghép các ô dưới thành ô trên</span>
+      <span>Khung nét đứt = <b>phí ghép</b></span>
+      <span>Bấm vào ô bất kỳ để xem chỉ số</span>
+    </div>
+    <div class="role-subnav">${ROADMAP.map(st => `<button type="button" class="role-filter-btn" data-goto-stage="${st.key}">${st.nav}</button>`).join('')}</div>
+    <div class="intro-tip"><strong>Ghép báo thất bại?</strong> Kiểm tra: đủ nguyên liệu trong túi, đủ điểm / gỗ, đứng sát NPC, đúng danh hiệu. Có món phải đợi tới wave 18 mới ghép được.</div>
+    ${ROADMAP.map(st => `
+    <div class="stage" id="stage-${st.key}">
       <div class="stage-head">
         <h2>${escapeHtml(st.title)}</h2>
         <span class="stage-tag">${escapeHtml(st.tag)}</span>
       </div>
       <p class="stage-desc">${escapeHtml(st.desc)}</p>
-      <div class="flow-grid">
-        ${st.boxes.map(b => `
-          <div class="flow-box">
-            <h3>${escapeHtml(b.title)}</h3>
-            ${b.rows.map(r => `<div class="chip-row" style="margin-bottom:6px">${r.map(tok => tok === '→' ? '<span class="arrow">→</span>' : itemChipHtml(tok)).join('')}</div>`).join('')}
-            ${b.note ? `<p class="flow-note ${b.warn ? 'warn' : ''}">${escapeHtml(b.note)}</p>` : ''}
-          </div>
-        `).join('')}
-      </div>
-    </div>
-  `).join('');
+      <div data-stage-body="${st.key}">${st.body()}</div>
+    </div>`).join('')}
+    <details class="craft-legacy">
+      <summary>Nhánh Thánh Thú, Thượng Cổ và Biểu Tượng Vận Mệnh (có thể đã bị bỏ)</summary>
+      <p class="stage-desc">Mô tả trong map vẫn còn, nhưng không NPC nào trong dữ liệu V8.8.1 bán cuộn ghép của các món này. Đường chính đi thẳng từ bộ bậc 2 lên Bộ Tiên Nhân.</p>
+      <div data-stage-body="legacy"></div>
+    </details>`;
+  const legacyBody = () => branchRow() + cards([[BRANCHES[activeBranch].thuongCo, { depth: 3, wide: true, label: BRANCHES[activeBranch].label }], ['I00Z', { label: 'Biểu Tượng Vận Mệnh (thuộc tính ngẫu nhiên)' }]]);
+
+  function renderStage(key) {
+    const el = rmCont.querySelector(`[data-stage-body="${key}"]`);
+    el.innerHTML = key === 'legacy' ? legacyBody() : ROADMAP.find(s => s.key === key).body();
+    centerTrees(el);
+  }
+  renderStage('legacy');
+  rmCont.querySelector('.craft-legacy').addEventListener('toggle', e => centerTrees(e.currentTarget));
+  centerTrees(rmCont);
+  window.addEventListener('resize', () => centerTrees(document));
+  rmCont.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.gotoStage) {
+      document.getElementById('stage-' + b.dataset.gotoStage).scrollIntoView({ behavior: 'smooth' });
+    } else if (b.dataset.branch) {
+      const host = b.closest('[data-stage-body]').dataset.stageBody;
+      activeBranch = b.dataset.branch;
+      ['bo', 'tien-nhan', 'luc-dao', 'legacy'].forEach(renderStage);
+      rmCont.querySelector(`[data-stage-body="${host}"] [data-branch="${activeBranch}"]`).focus({ preventScroll: true });
+    } else if (b.dataset.heroCraft) {
+      activeHero = b.dataset.heroCraft;
+      renderStage('chuyen-thuoc');
+      rmCont.querySelector('[data-hero-craft].active').focus({ preventScroll: true });
+    }
+  });
+
+  // --- TAB: NHIỆM VỤ ---
+  // Nội dung lấy từ mô tả nhiệm vụ và thông báo trong map. **đậm**, {{ID}} = ô vật phẩm bấm được.
+  // at: vị trí NPC trên bản đồ. Dữ liệu map không có tọa độ, điền vào đây khi biết.
+  const QUEST_GROUPS = [
+    {
+      title: 'Nhiệm Vụ Tổ Đội', tag: 'Cả đội cùng nhận thưởng',
+      desc: 'Mỗi nhiệm vụ chỉ hoàn thành được 1 lần và không nhận được khi đang có nhiệm vụ tổ đội khác. Xong mục tiêu nhớ quay về NPC giao để nhận thưởng.',
+      quests: [
+        {
+          id: 'I0AM', lv: 25, name: 'Khu Rừng Tử Thần', npc: 'Tình Báo Viên Ám Bộ', at: '',
+          need: ['Đạt cấp 25.'],
+          goal: ['Hạ 60 Lâu La.'],
+          reward: ['Mọi người chơi: **+10 cấp**.', 'Mọi người chơi: **+50 Điểm Phó Bản**.'],
+          note: ['Mở khóa nhiệm vụ cấp 50.']
+        },
+        {
+          id: 'I0AN', lv: 50, name: 'Đợi Mãi Rồi! Nhiệm Vụ Cấp A', npc: 'Tình Báo Viên Ám Bộ', at: '',
+          need: ['Đạt cấp 50.', '**Xong nhiệm vụ cấp 25.**'],
+          goal: ['Truy bắt 4 Tội Phạm Truy Nã: cấp D, C, B và A (mỗi cấp 1 tên).'],
+          reward: ['Mọi người chơi: **+100.000 vàng**.', 'Mọi người chơi: **+50 Điểm Phó Bản** (thông báo lúc xong lại ghi 100).'],
+          note: ['Xong nhiệm vụ này mới tìm được Jiraiya, NPC giao nhiệm vụ cấp 75.']
+        },
+        {
+          id: 'I0AO', lv: 75, name: 'Tổ Chức Bí Ẩn Akatsuki', npc: 'Jiraiya', at: '',
+          need: ['Đạt cấp 75.', 'Tìm được Jiraiya: **xong nhiệm vụ cấp 50** thì NPC này mới xuất hiện.'],
+          goal: ['Hạ Tượng Chuyển Phân Thân Uchiha Itachi.', 'Hạ Tượng Chuyển Phân Thân Hoshigaki Kisame.', 'Cả hai ở trong rừng dã ngoại.'],
+          reward: ['Ngẫu nhiên 1 món trong bộ ba Tường Vân.', 'Mọi người chơi: **+150.000 vàng**.', 'Mọi người chơi: **+150 Điểm Phó Bản**.'],
+          note: ['Mở phó bản {{I0AK}} ở Jiraiya.']
+        },
+        {
+          id: 'I0AP', lv: 100, name: 'Đại Chiến Nhẫn Giới Lần Thứ Tư', npc: 'Darui', at: '',
+          need: ['Đạt cấp 100.'],
+          goal: ['Hạ 50 Bạch Zetsu.'],
+          reward: ['Mọi người chơi: **+650 Toàn thuộc tính** và được thăng cấp.', 'Mọi người chơi: **+200 Điểm Phó Bản**.'],
+          note: ['Mở khóa nhiệm vụ cấp 125.', 'Có bí mật ẩn “Bí Mật Của Bạch Zetsu”: +15% Thuộc tính chính, +5% tỉ lệ bạo kích, +25% sát thương bạo kích và {{I095}}. Map không ghi cách kích hoạt.']
+        },
+        {
+          id: 'I0AL', lv: 125, name: 'Edo Tensei', npc: 'Darui', at: '',
+          need: ['Đạt cấp 125.', '**Xong nhiệm vụ cấp 100.**'],
+          goal: ['Phong ấn Kinkaku.', 'Phong ấn Ginkaku.'],
+          reward: ['{{I080}} {{I0AY}} {{I0AX}}', 'Mọi người chơi: **+300 Điểm Phó Bản** (thông báo lúc xong lại ghi 250).', 'Người phong ấn: +100 Toàn thuộc tính cho mỗi tên.'],
+          note: ['Mở khóa nhiệm vụ cấp 150.', 'Phong ấn 1 trong 2 tên cũng là mục tiêu của Thử Thách Của Đông Đông, nhớ nhận trước.']
+        },
+        {
+          id: 'I0AQ', lv: 150, name: 'Kẻ Thao Túng Phía Sau', npc: 'Darui', at: '',
+          need: ['Đạt cấp 150.', '**Xong nhiệm vụ cấp 125.**'],
+          goal: ['Tìm Uchiha Itachi.', 'Hạ Kabuto trong thời gian quy định, quá giờ là thất bại.'],
+          reward: ['{{I03P}}', 'Mọi người chơi: **+1.250 Toàn thuộc tính**.', 'Mọi người chơi: **+300 Điểm Phó Bản**.'],
+          note: ['Khá khó, đợi đủ mạnh rồi hãy nhận.', 'Mở phó bản {{I08F}} ở Lan Lan.']
+        }
+      ]
+    },
+    {
+      title: 'Nhiệm Vụ Tân Thủ', tag: 'Mỗi người 1 lần',
+      desc: 'Làm sớm để lấy vàng và Rương Tự Chọn Bộ Sáng Thế. Món Sáng Thế dùng thay phôi được khi rèn bộ.',
+      quests: [
+        {
+          id: 'I03G', name: 'Săn Bắt Ở Diệu Mộc Sơn', npc: 'Tiên Nhân Shima', at: '',
+          need: ['Map không ghi yêu cầu cấp.', 'Tới Diệu Mộc Sơn: dùng {{I03D}} ở Lan Lan.'],
+          goal: ['Hạ 100 con nhện.'],
+          reward: ['**+50.000 vàng**.', '**+8.000 kinh nghiệm** (thông báo lúc xong lại ghi 5.000).', '{{I0EI}} ×2'],
+          note: ['Mở Khiêu Chiến Bản Thân ở Diệu Mộc Sơn: {{I093}} {{I094}}']
+        },
+        {
+          id: 'I0O3', name: 'Thu Thập Trứng Gà', npc: 'Tinh Nhi', at: '',
+          need: ['Map không ghi yêu cầu cấp.'],
+          goal: ['Hạ 80 Gà Mái.'],
+          reward: ['**+60.000 vàng**.', '**+6.000 kinh nghiệm** (thông báo lúc xong lại ghi 4.000).', '{{I0EI}} ×2'],
+          note: []
+        }
+      ]
+    },
+    {
+      title: 'Nhiệm Vụ Cá Nhân', tag: 'Từng người nhận riêng',
+      desc: 'Phải đứng sát NPC mới nhận và trả được nhiệm vụ.',
+      quests: [
+        {
+          id: 'I03Y', name: 'Tìm Nguồn Nước', npc: 'Thanh Tửu Triêm Y', at: '',
+          need: ['Map không ghi yêu cầu cấp.', 'Túi đồ còn ô trống để nhận {{bzbe}}'],
+          goal: ['Mang bình tới nguồn nước gần làng, múc đầy thành {{bzbf}}', 'Nộp cho 1 trong 2 NPC: **Thanh Tửu Triêm Y** hoặc **Tình Báo Viên ở Khu Rừng Bí Ẩn** (nguy hiểm, thưởng cao hơn; tên hiện trong game là “Trút Hết Cơn Mưa Này!”).'],
+          reward: ['Nộp cho Thanh Tửu Triêm Y: +1.000 vàng, +500 kinh nghiệm.', 'Nộp cho Tình Báo Viên: +5.000 vàng, +2.000 kinh nghiệm (thông báo lúc xong lại ghi 3.500 và 1.000), 15% ra {{I0EI}} và lần đầu được {{I0C8}}'],
+          note: ['Đừng vứt hay chuyển bình cho người khác, làm vậy tính là bỏ nhiệm vụ.', 'Tới Khu Rừng Bí Ẩn: dùng {{I03I}} ở Đại Cóc Tiên Nhân (3.000 vàng).']
+        },
+        {
+          id: 'I03J', lv: 50, name: 'Thử Thách Của Đông Đông', npc: 'Đông Đông (Tác Giả Bản Đồ)', at: '',
+          need: ['Đạt cấp 50.', 'Chỉ làm được 1 lần.'],
+          goal: ['Phong ấn 1 trong 2 tên: Kinkaku hoặc Ginkaku.', 'Quay về gặp Đông Đông.'],
+          reward: ['**Trang bị chuyên thuộc** của tướng bạn đang chơi.', '**+250 Toàn thuộc tính**.'],
+          note: ['Bắt buộc phải xong thì mới Thức Tỉnh hoặc nhận Truyền Thừa ở Lục Đạo Tiên Nhân, từ đó mới ghép được Đại Chuyên Thuộc.']
+        },
+        {
+          id: 'I08H', lv: 10, name: 'Truy Bắt Đào Nhẫn', npc: 'Hoa Vô Quả', at: '',
+          need: ['Đạt cấp 10.', 'Chưa tới wave cuối và không có ai đang làm nhiệm vụ này.'],
+          goal: ['Hạ Đào Nhẫn trong 60 giây. Đi một mình hoặc rủ đội đứng cạnh NPC lúc tập hợp.', 'Đào Nhẫn mạnh bằng tổng thuộc tính người tham gia × 3–5. Rời khu vực là bỏ cuộc.'],
+          reward: ['Vàng, kinh nghiệm và Điểm Tầm Bảo. Hạ Đào Nhẫn cấp S thêm 10.000 vàng.', 'Danh hiệu tăng vàng từ nhiệm vụ dã ngoại và Kính Tượng: 5 lần +3%, 10 lần +6%, 15 lần +9%, 20 lần +12%, 25 lần +17% (riêng nhiệm vụ này chỉ tính một nửa).', 'Trận nhiều người, vai Diệu Mộc và Thủ Hộ: +4 Điểm Huyễn Tháp mỗi lần. Đủ 80 lần được +5.000 Thuộc tính chính, +1.500 Thuộc tính phụ, +6% sát thương cộng thêm (thông báo trong game lại ghi mốc 50 lần).'],
+          note: ['Làm lại được nhiều lần.', 'Bật {{I0CY}} thì chỉ cần tới gần NPC là tự bắt đầu.']
+        },
+        {
+          id: 'I086', name: 'Thí Luyện Cuối Của Tiên Nhân (Chân Đế)', npc: 'Đại Cóc Tiên Nhân', at: '',
+          need: ['Tiên Nhân từ tầng 35, hoặc danh hiệu Anh Hùng Konoha.', 'Không có ai khác đang thí luyện.'],
+          goal: ['Tới Diệu Mộc Sơn, vượt qua Gamaken trong 120 giây. Đồng đội được vào giúp.'],
+          reward: ['Cảnh giới **Chân Đế Tiên Nhân**.', '**+200 Toàn thuộc tính** và **+10 cấp**.'],
+          note: ['Chân Đế là điều kiện để lên Lục Đạo, Sáng Thế Tiên Hồn, Thức Tỉnh và Truyền Thừa.', 'Lên tầng Tiên Nhân bằng {{I03F}} ở Đại Cóc Tiên Nhân, từ cấp 35.']
+        },
+        {
+          id: 'I0C7', lv: 150, wide: true, name: 'Khảo Hạch Ám Bộ 1–4', npc: 'Danzo', at: '',
+          need: ['Đạt cấp 150 và đủ Thuộc tính chính gốc theo bảng.', 'Mỗi khảo hạch chỉ hoàn thành 1 lần.'],
+          goalTable: {
+            head: ['Lần', 'Thuộc tính chính gốc', 'Mục tiêu (trong 60 giây)'],
+            rows: [['1', '4.000', 'Hạ 5 Thổ Khôi Lỗi'], ['2', '15.000', 'Hạ 8 Phản Nhẫn Thông Địch'], ['3', '30.000', 'Ngăn Shukaku nổi loạn'], ['4', '50.000', 'Hạ Shisui']]
+          },
+          reward: ['Mỗi lần: **+3% vàng cộng thêm** và **1 lượt nâng Mặt Nạ Ám Bộ**.', 'Riêng lần 1 tặng thêm {{I0CG}} {{I07P}}'],
+          note: ['Rời khu vực khảo hạch là trượt.', 'Dùng lượt nâng ở Danzo: {{I0CE}}']
+        }
+      ]
+    }
+  ];
+
+  function questCardHtml(q) {
+    const list = xs => xs.length === 1 ? renderRichText(xs[0]) : `<ul>${xs.map(x => `<li>${renderRichText(x)}</li>`).join('')}</ul>`;
+    const row = (cls, title, body) => body ? `<div class="${cls}"><dt>${title}</dt><dd>${body}</dd></div>` : '';
+    const t = q.goalTable;
+    const goal = t
+      ? `<table class="quest-table"><thead><tr>${t.head.map(h => `<th scope="col">${escapeHtml(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map(c => `<td>${escapeHtml(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`
+      : list(q.goal);
+    return `<article class="craft-card quest-card ${q.wide ? 'quest-wide' : ''}">
+      <button type="button" class="quest-head" data-item="${q.id}" title="Xem mô tả gốc trong map">
+        ${iconHtml(itemById[q.id].icon_slug, 'icon-md', q.name)}
+        <span class="quest-name">${escapeHtml(q.name)}</span>
+        ${q.lv ? `<span class="quest-lv">Cấp ${q.lv}</span>` : ''}
+      </button>
+      <dl class="craft-info">
+        ${row('', '🧑 NPC giao', escapeHtml(q.npc) + (q.at ? ` <span class="quest-at">📍 ${escapeHtml(q.at)}</span>` : ''))}
+        ${row('ci-cond', '🔒 Điều kiện nhận', list(q.need))}
+        ${row('', '🎯 Mục tiêu', goal)}
+        ${row('quest-reward', '🎁 Phần thưởng', list(q.reward))}
+        ${row('', '💡 Lưu ý', q.note.length ? list(q.note) : '')}
+      </dl>
+    </article>`;
+  }
+  document.getElementById('quests-container').innerHTML = QUEST_GROUPS.map(g => `
+    <div class="stage">
+      <div class="stage-head"><h2>${escapeHtml(g.title)}</h2><span class="stage-tag">${escapeHtml(g.tag)}</span></div>
+      <p class="stage-desc">${escapeHtml(g.desc)}</p>
+      <div class="quest-grid">${g.quests.map(questCardHtml).join('')}</div>
+    </div>`).join('');
 
   // --- TAB 1B: ROLES & 3+ PLAYERS ---
   function renderRichText(raw) {
@@ -1259,6 +1814,14 @@ const AVAILABLE_ICONS = new Set(["btn10icon_ceda","btn11icon_3fdb","btn12icon_b0
   }
   const heroList = Array.from(heroMap.entries()).sort((a, b) => a[0].localeCompare(b[0], 'vi'));
 
+  // Món ghép được thì hiện cây; món còn lại (không nằm trong cây nào của nhóm) hiện dạng chip.
+  function heroItemsHtml(items) {
+    const outs = items.filter(it => CRAFT[it.id] && !items.some(o => o !== it && CRAFT[o.id] && (CRAFT[o.id].or || []).includes(it.id) && items.indexOf(o) < items.indexOf(it)));
+    const shown = new Set(outs.flatMap(it => [it.id, ...(CRAFT[it.id].or || []), ...CRAFT[it.id].need.map(n => n.id)]));
+    return items.filter(it => !shown.has(it.id)).map(it => itemChipHtml(it.id, it.name)).join('')
+      + outs.map(it => craftCardHtml(it.id, { depth: 1 })).join('');
+  }
+
   function renderHeroes() {
     const q = removeAccents(heroSearchEl.value.trim().toLowerCase());
     const filtered = heroList.filter(([hero, items]) => {
@@ -1271,7 +1834,7 @@ const AVAILABLE_ICONS = new Set(["btn10icon_ceda","btn11icon_3fdb","btn12icon_b0
       <div class="hero-group">
         <h3>🥷 ${escapeHtml(hero)}</h3>
         <div class="hero-items">
-          ${items.map(it => itemChipHtml(it.id, it.name)).join('')}
+          ${heroItemsHtml(items)}
         </div>
       </div>
     `).join('');
@@ -1337,6 +1900,14 @@ const AVAILABLE_ICONS = new Set(["btn10icon_ceda","btn11icon_3fdb","btn12icon_b0
 
     const rel = findRelated(it);
     let relHtml = '';
+    const craftChip = k => itemChipHtml(k, CRAFT[k].tag ? `${itemById[k].name} (${CRAFT[k].tag})` : undefined);
+    const makes = Object.keys(CRAFT).filter(k => CRAFT[k].by === it.id);
+    const uses = Object.keys(CRAFT).filter(k => CRAFT[k].need.some(n => n.id === it.id || (n.or || []).includes(it.id)));
+    if (CRAFT[it.id]) relHtml += `<h4>🔨 Cách ghép</h4>${craftCardHtml(it.id, { depth: 2 })}`;
+    if (makes.length > 0) relHtml += `<h4>🔨 Ghép ra (bấm để xem cây)</h4><div class="chip-row">${makes.map(craftChip).join('')}</div>`;
+    if (uses.length > 0) relHtml += `<h4>⬆️ Dùng để ghép</h4><div class="chip-row">${uses.map(craftChip).join('')}</div>`;
+    if (CRAFT[it.id] || makes.length > 0) rel.mentions = [];
+    if (uses.length > 0) rel.usedIn = [];
     if (rel.mentions.length > 0) {
       relHtml += `<h4>🧩 Nguyên liệu / Thành phần liên quan</h4><div class="chip-row">${rel.mentions.map(o => itemChipHtml(o.id)).join('')}</div>`;
     }
@@ -1345,6 +1916,8 @@ const AVAILABLE_ICONS = new Set(["btn10icon_ceda","btn11icon_3fdb","btn12icon_b0
     }
     modalRelatedSec.innerHTML = relHtml;
     modalBackdrop.classList.add('open');
+    modalBackdrop.querySelector('.modal').scrollTop = 0;
+    centerTrees(modalRelatedSec);
   }
 
   function closeModal() { modalBackdrop.classList.remove('open'); }
@@ -1362,6 +1935,7 @@ const AVAILABLE_ICONS = new Set(["btn10icon_ceda","btn11icon_3fdb","btn12icon_b0
   function activateTab(tabName) {
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
     document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabName));
+    centerTrees(document.getElementById('tab-' + tabName));
   }
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => activateTab(btn.dataset.tab));
